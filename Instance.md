@@ -21,3 +21,13 @@
 `float Time.time` - время существования инстанса (в секундах)
 
 `NetEntityManager entityManager` - менеджер работы с сетевыми сущностями
+
+
+### Абстрактные классы
+`void Start()` - Вызывается при успешной инициализации после создания инстанса 
+
+`void Update()` - Вызывается каждый сетевой кадр (аналог Update unity)
+
+`void IncomingClient(**ClientConnection **clientConnection)` - вызывается при входе клиента в инстанс
+
+`void Close()` - Вызывается при закрытие инстанса
