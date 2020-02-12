@@ -28,10 +28,15 @@
 
 `void Update()` - Вызывается каждый сетевой кадр (аналог Update unity)
 
+`void InMessage(byte code, byte[] data, ClientConnection clientConnection)` - новое входящее сообщение
+* code - пользовательский код сообщения
+* data - массив байт отправленный пользователем
+* clientConnection - экземпляр соединения клиента
+
 `void IncomingClient(ClientConnection clientConnection)` - вызывается при входе клиента в инстанс
-clientConnection - экземпляр соединения клиента
+*clientConnection - экземпляр соединения клиента
 
 `void ClietnExit(ClientConnection clientConnection)` - вызывается при выходе клиента из инстанса
-clientConnection - экземпляр соединения клиента
+*clientConnection - экземпляр соединения клиента
 
 `void Close()` - Вызывается при закрытие инстанса
