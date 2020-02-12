@@ -42,7 +42,7 @@
 
 `SendMessageToAll(byte code, BaseMessage message, GalaxyDeliveryType deliveryType)` - отправить сообщение всем клиента в инстансе
 * byte code - пользовательский код сообщения
-* BaseMessage message - пользовательское сообщение (наследник BaseMessage) 
+* [BaseMessage](https://github.com/defraswiew/GalaxyCore/wiki/BaseMessage) message - пользовательское сообщение (наследник BaseMessage) 
 * GalaxyDeliveryType deliveryType - способ доставки сообщений
 
 `SendMessageToAll(byte code, byte[] message, GalaxyDeliveryType deliveryType)` - отправить сообщение всем клиента в инстансе
