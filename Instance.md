@@ -24,9 +24,21 @@
 
 `NetEntityManager entityManager` - менеджер работы с сетевыми сущностями
 
-
 ***
 
+### Методы
+`void SetFrameRate(int frameRate)` - установить фрейм рейт (число тиков в секунду)
+* int frameRate - целевое число тиков в секунду (рекомендуются значения 10-25)
+
+`void AddClient(ClientConnection clientConnection)` - перенести клиента в текущий инстанс (на клиенте сработает событие входя в инстанс) 
+* ClientConnection clientConnection - экземпляр соединения клиента
+* Object obj - (опционально) дополнительный объект ассоциируемый с экземпляром соединения клиента
+
+`void RemoveClient(ClientConnection clientConnection)` - удаление клиента
+* ClientConnection clientConnection - экземпляр соединения клиента
+
+
+***
 
 ### Абстрактные классы
 `void Start()` - Вызывается при успешной инициализации после создания инстанса 
