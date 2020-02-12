@@ -30,25 +30,31 @@
 `void SetFrameRate(int frameRate)` - установить фрейм рейт (число тиков в секунду)
 * int frameRate - целевое число тиков в секунду (рекомендуются значения 10-25)
 
+
 `void AddClient(ClientConnection clientConnection)` - перенести клиента в текущий инстанс (на клиенте сработает событие входя в инстанс) 
 * ClientConnection clientConnection - экземпляр соединения клиента
 * Object obj - (опционально) дополнительный объект ассоциируемый с экземпляром соединения клиента
 
+
 `void RemoveClient(ClientConnection clientConnection)` - удаление клиента
 * ClientConnection clientConnection - экземпляр соединения клиента
 
+
 `void RemoveClientEntitys(ClientConnection clientConnection)` - удаление всех сетевых сущностей указанного клиента
 * ClientConnection clientConnection - экземпляр соединения клиента
+
 
 `SendMessageToAll(byte code, BaseMessage message, GalaxyDeliveryType deliveryType)` - отправить сообщение всем клиента в инстансе
 * byte code - пользовательский код сообщения
 * [BaseMessage](https://github.com/defraswiew/GalaxyCore/wiki/BaseMessage) message - пользовательское сообщение (наследник BaseMessage) 
 * GalaxyDeliveryType deliveryType - способ доставки сообщений
 
+
 `SendMessageToAll(byte code, byte[] message, GalaxyDeliveryType deliveryType)` - отправить сообщение всем клиента в инстансе
 * byte code - пользовательский код сообщения
 * byte[] message - пользовательское сообщение в виде массива байт
 * GalaxyDeliveryType deliveryType - способ доставки сообщений
+
 
 `void SendMessageToAllExcept(ClientConnection clientConnection, byte code, byte[] data, GalaxyDeliveryType deliveryType)` - отправка сообщения всем клиентам кроме указанного
 * ClientConnection clientConnection - исключение при рассылке
@@ -56,11 +62,13 @@
 * byte[] data - пользовательское сообщение в виде массива байт
 * GalaxyDeliveryType deliveryType - способ доставки сообщений
 
+
 `void SendMessageToAllExcept(ClientConnection clientConnection, byte code, BaseMessage message, GalaxyDeliveryType deliveryType)` - отправка сообщения всем клиентам кроме указанного
 * ClientConnection clientConnection - исключение при рассылке
 * byte code - пользовательский код сообщения
 * [BaseMessage](https://github.com/defraswiew/GalaxyCore/wiki/BaseMessage) message - пользовательское сообщение (наследник BaseMessage) 
 * GalaxyDeliveryType deliveryType - способ доставки сообщений
+
 
 `void SyncWorld(ClientConnection clientConnection)` - принудительная синхронизация состояния всех сетевых сущностей у конкретного клиента
 * ClientConnection clientConnection - экземпляр соединения клиента
@@ -69,7 +77,9 @@
 ### Абстрактные классы
 `void Start()` - Вызывается при успешной инициализации после создания инстанса 
 
+
 `void Update()` - Вызывается каждый сетевой кадр (аналог Update unity)
+
 
 `void InMessage(byte code, byte[] data, ClientConnection clientConnection)` - новое входящее сообщение
 * code - пользовательский код сообщения
