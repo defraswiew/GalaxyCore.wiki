@@ -61,6 +61,9 @@
 * byte code - пользовательский код сообщения
 * [BaseMessage](https://github.com/defraswiew/GalaxyCore/wiki/BaseMessage) message - пользовательское сообщение (наследник BaseMessage) 
 * GalaxyDeliveryType deliveryType - способ доставки сообщений
+
+`void SyncWorld(ClientConnection clientConnection)` - принудительная синхронизация состояния всех сетевых сущностей у конкретного клиента
+* ClientConnection clientConnection - экземпляр соединения клиента
 ***
 
 ### Абстрактные классы
