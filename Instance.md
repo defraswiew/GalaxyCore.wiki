@@ -49,6 +49,18 @@
 * byte code - пользовательский код сообщения
 * byte[] message - пользовательское сообщение в виде массива байт
 * GalaxyDeliveryType deliveryType - способ доставки сообщений
+
+`void SendMessageToAllExcept(ClientConnection clientConnection, byte code, byte[] data, GalaxyDeliveryType deliveryType)` - отправка сообщения всем клиентам кроме указанного
+* ClientConnection clientConnection - исключение при рассылке
+* byte code - пользовательский код сообщения
+* byte[] data - пользовательское сообщение в виде массива байт
+* GalaxyDeliveryType deliveryType - способ доставки сообщений
+
+`void SendMessageToAllExcept(ClientConnection clientConnection, byte code, BaseMessage message, GalaxyDeliveryType deliveryType)` - отправка сообщения всем клиентам кроме указанного
+* ClientConnection clientConnection - исключение при рассылке
+* byte code - пользовательский код сообщения
+* [BaseMessage](https://github.com/defraswiew/GalaxyCore/wiki/BaseMessage) message - пользовательское сообщение (наследник BaseMessage) 
+* GalaxyDeliveryType deliveryType - способ доставки сообщений
 ***
 
 ### Абстрактные классы
