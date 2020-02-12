@@ -40,13 +40,11 @@
 
 
 `void IncomingClient(ClientConnection clientConnection)` - вызывается при входе клиента в инстанс
-
-*clientConnection - экземпляр соединения клиента
+* clientConnection - экземпляр соединения клиента
 
 
 `void ClietnExit(ClientConnection clientConnection)` - вызывается при выходе клиента из инстанса
-
-*clientConnection - экземпляр соединения клиента
+* clientConnection - экземпляр соединения клиента
 
 
 `void Close()` - Вызывается при закрытие инстанса
