@@ -37,7 +37,18 @@
 `void RemoveClient(ClientConnection clientConnection)` - удаление клиента
 * ClientConnection clientConnection - экземпляр соединения клиента
 
+`void RemoveClientEntitys(ClientConnection clientConnection)` - удаление всех сетевых сущностей указанного клиента
+* ClientConnection clientConnection - экземпляр соединения клиента
 
+`SendMessageToAll(byte code, BaseMessage message, GalaxyDeliveryType deliveryType)` - отправить сообщение всем клиента в инстансе
+* byte code - пользовательский код сообщения
+* BaseMessage message - пользовательское сообщение (наследник BaseMessage) 
+* GalaxyDeliveryType deliveryType - способ доставки сообщений
+
+`SendMessageToAll(byte code, byte[] message, GalaxyDeliveryType deliveryType)` - отправить сообщение всем клиента в инстансе
+* byte code - пользовательский код сообщения
+* byte[] message - пользовательское сообщение в виде массива байт
+* GalaxyDeliveryType deliveryType - способ доставки сообщений
 ***
 
 ### Абстрактные классы
