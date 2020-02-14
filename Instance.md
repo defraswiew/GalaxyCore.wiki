@@ -22,7 +22,7 @@
 
 `float Time.time` - время существования инстанса (в секундах)
 
-`NetEntityManager entityManager` - менеджер работы с сетевыми сущностями
+`NetEntityManager entities` - менеджер работы с сетевыми сущностями
 
 ***
 
@@ -40,7 +40,7 @@
 * ClientConnection clientConnection - экземпляр соединения клиента
 
 
-`void RemoveClientEntitys(ClientConnection clientConnection)` - удаление всех сетевых сущностей указанного клиента
+`void RemoveClientEntities(ClientConnection clientConnection)` - удаление всех сетевых сущностей указанного клиента
 * ClientConnection clientConnection - экземпляр соединения клиента
 
 
