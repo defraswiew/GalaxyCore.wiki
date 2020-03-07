@@ -8,7 +8,7 @@
 
 `int owner` - Ид клиента создавшего инстанс (read only)
 
-`string name` - публичное имя видимое клиентами
+`string name` - публично видимое имя
 
 `byte type` - тип указанный при создании (для упрощения идентификации)
 
@@ -24,6 +24,10 @@
 
 `NetEntityManager entities` - менеджер работы с сетевыми сущностями
 
+`bool autoUpdateClientsInfo` - разрешить ли клиентам автоматическую поддержку актуальности данных о клиентах вокруг
+ 
+`PhysWorld physics` - физическое представление мира внутри инстанса
+ 
 ***
 
 ### Методы
@@ -31,17 +35,17 @@
 * int frameRate - целевое число тиков в секунду (рекомендуются значения 10-25)
 
 
-`void AddClient(ClientConnection clientConnection)` - перенести клиента в текущий инстанс (на клиенте сработает событие входя в инстанс) 
-* ClientConnection clientConnection - экземпляр соединения клиента
+`void AddClient(Client client)` - перенести клиента в текущий инстанс (на клиенте сработает событие входя в инстанс) 
+* Client client - базовый абстрактный класс клиента
 * Object obj - (опционально) дополнительный объект ассоциируемый с экземпляром соединения клиента
 
 
-`void RemoveClient(ClientConnection clientConnection)` - удаление клиента
-* ClientConnection clientConnection - экземпляр соединения клиента
+`void RemoveClient(lient client)` - удаление клиента
+* Client client - базовый абстрактный класс клиента
 
 
-`void RemoveClientEntities(ClientConnection clientConnection)` - удаление всех сетевых сущностей указанного клиента
-* ClientConnection clientConnection - экземпляр соединения клиента
+`void RemoveClientEntities(lient client)` - удаление всех сетевых сущностей указанного клиента
+* Client client - базовый абстрактный класс клиента
 
 
 `SendMessageToAll(byte code, BaseMessage message, GalaxyDeliveryType deliveryType)` - отправить сообщение всем клиента в инстансе
@@ -56,43 +60,43 @@
 * GalaxyDeliveryType deliveryType - способ доставки сообщений
 
 
-`void SendMessageToAllExcept(ClientConnection clientConnection, byte code, byte[] data, GalaxyDeliveryType deliveryType)` - отправка сообщения всем клиентам кроме указанного
-* ClientConnection clientConnection - исключение при рассылке
+`void SendMessageToAllExcept(Client client, byte code, byte[] data, GalaxyDeliveryType deliveryType)` - отправка сообщения всем клиентам кроме указанного
+* Client client - базовый абстрактный класс клиента
 * byte code - пользовательский код сообщения
 * byte[] data - пользовательское сообщение в виде массива байт
 * GalaxyDeliveryType deliveryType - способ доставки сообщений
 
 
-`void SendMessageToAllExcept(ClientConnection clientConnection, byte code, BaseMessage message, GalaxyDeliveryType deliveryType)` - отправка сообщения всем клиентам кроме указанного
-* ClientConnection clientConnection - исключение при рассылке
+`void SendMessageToAllExcept(CClient client, byte code, BaseMessage message, GalaxyDeliveryType deliveryType)` - отправка сообщения всем клиентам кроме указанного
+* Client client - базовый абстрактный класс клиента
 * byte code - пользовательский код сообщения
 * [BaseMessage](https://github.com/defraswiew/GalaxyCore/wiki/BaseMessage) message - пользовательское сообщение (наследник BaseMessage) 
 * GalaxyDeliveryType deliveryType - способ доставки сообщений
 
 
-`void SyncWorld(ClientConnection clientConnection)` - принудительная синхронизация состояния всех сетевых сущностей у конкретного клиента
-* ClientConnection clientConnection - экземпляр соединения клиента
+`void SyncWorld(Client client)` - принудительная синхронизация состояния всех сетевых сущностей у конкретного клиента
+* Client client - базовый абстрактный класс клиента - экземпляр соединения клиента
 ***
 
 ### Абстрактные классы
-`void Start()` - Вызывается при успешной инициализации после создания инстанса 
+`void Start()` - Вызывается при успешной инициализации
 
 
 `void Update()` - Вызывается каждый сетевой кадр (аналог Update unity)
 
 
-`void InMessage(byte code, byte[] data, ClientConnection clientConnection)` - новое входящее сообщение
+`void InMessage(byte code, byte[] data, Client client)` - новое входящее сообщение
 * code - пользовательский код сообщения
 * data - массив байт отправленный пользователем
-* clientConnection - экземпляр соединения клиента
+* client- кто отправил сообщение
 
 
-`void IncomingClient(ClientConnection clientConnection)` - вызывается при входе клиента в инстанс
-* clientConnection - экземпляр соединения клиента
+`void IncomingClient(Client client)` - вызывается при входе клиента в инстанс
+* client - базовый абстрактный класс клиента
 
 
-`void ClietnExit(ClientConnection clientConnection)` - вызывается при выходе клиента из инстанса
-* clientConnection - экземпляр соединения клиента
+`void OutcomingClient(Client client)` - вызывается при выходе клиента из инстанса
+* client - базовый абстрактный класс клиента
 
 
 `void Close()` - Вызывается при закрытие инстанса
