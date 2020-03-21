@@ -7,3 +7,5 @@
 
 [PhysEntity](https://github.com/defraswiew/GalaxyCore/wiki/PhysEntity)
  
+[GalaxyEvents](https://github.com/defraswiew/GalaxyCore/wiki/GalaxyEvents)
+ 
