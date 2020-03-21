@@ -26,7 +26,7 @@
 
 `bool autoUpdateClientsInfo` - разрешить ли клиентам автоматическую поддержку актуальности данных о клиентах вокруг
  
-`[PhysWorld](https://github.com/defraswiew/GalaxyCore/wiki/PhysWorld) physics` - физическое представление мира внутри инстанса
+` [PhysWorld](https://github.com/defraswiew/GalaxyCore/wiki/PhysWorld) physics ` - физическое представление мира внутри инстанса
  
 ***
 
