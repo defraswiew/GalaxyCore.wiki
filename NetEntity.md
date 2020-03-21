@@ -14,7 +14,7 @@
 [Instance](https://github.com/defraswiew/GalaxyCore/wiki/Instance) ` instance` - ссылка на инстанс в котором находится данная сущность
  
 
-`PhysEntity physics` - физическое представление (аналог rigidbody)
+[PhysEntity](https://github.com/defraswiew/GalaxyCore/wiki/PhysEntity)  `physics` - физическое представление (аналог rigidbody)
 
 
 `Transform transform` - данные положении и ориентации в пространстве
