@@ -18,13 +18,13 @@
 `SendMessage(byte code, BaseMessage message, GalaxyDeliveryType deliveryType)` - отправить сообщение текущему клиенту
 * byte code - пользовательский код сообщения
 * [BaseMessage](https://github.com/defraswiew/GalaxyCore/wiki/BaseMessage) message - пользовательское сообщение (наследник BaseMessage) 
-* GalaxyDeliveryType deliveryType - способ доставки сообщений
+* [GalaxyDeliveryType](https://github.com/defraswiew/GalaxyCore/wiki/GalaxyDeliveryType) deliveryType - способ доставки сообщений
 
 
 `SendMessage(byte code, byte[] message, GalaxyDeliveryType deliveryType)` - отправить сообщение текущему клиенту
 * byte code - пользовательский код сообщения
 * byte[] message - пользовательское сообщение в виде массива байт
-* GalaxyDeliveryType deliveryType - способ доставки сообщений
+* [GalaxyDeliveryType](https://github.com/defraswiew/GalaxyCore/wiki/GalaxyDeliveryType) deliveryType - способ доставки сообщений
 
 
 
