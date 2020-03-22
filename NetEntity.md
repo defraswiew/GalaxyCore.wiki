@@ -39,27 +39,27 @@
 `SendMessageToAll(byte code, BaseMessage message, GalaxyDeliveryType deliveryType)` - отправить сообщение всем экземплярам сущности
 * byte code - пользовательский код сообщения
 * [BaseMessage](https://github.com/defraswiew/GalaxyCore/wiki/BaseMessage) message - пользовательское сообщение (наследник BaseMessage) 
-* GalaxyDeliveryType deliveryType - способ доставки сообщений
+* [GalaxyDeliveryType](https://github.com/defraswiew/GalaxyCore/wiki/GalaxyDeliveryType) deliveryType - способ доставки сообщений
 
 
 `SendMessageToAll(byte code, byte[] message, GalaxyDeliveryType deliveryType)` - отправить сообщение всем экземплярам сущности
 * byte code - пользовательский код сообщения
 * byte[] message - пользовательское сообщение в виде массива байт
-* GalaxyDeliveryType deliveryType - способ доставки сообщений
+* [GalaxyDeliveryType](https://github.com/defraswiew/GalaxyCore/wiki/GalaxyDeliveryType) deliveryType - способ доставки сообщений
 
 
 `void SendMessageToAllExcept(Client client, byte code, byte[] data, GalaxyDeliveryType deliveryType)` - отправить сообщение всем экземплярам сущности кроме экземпляра у указанного клиента
 * [Client](https://github.com/defraswiew/GalaxyCore/wiki/Client) client - базовый абстрактный класс клиента
 * byte code - пользовательский код сообщения
 * byte[] data - пользовательское сообщение в виде массива байт
-* GalaxyDeliveryType deliveryType - способ доставки сообщений
+* [GalaxyDeliveryType](https://github.com/defraswiew/GalaxyCore/wiki/GalaxyDeliveryType) deliveryType - способ доставки сообщений
 
 
 `void SendMessageToAllExcept(CClient client, byte code, BaseMessage message, GalaxyDeliveryType deliveryType)` - отправить сообщение всем экземплярам сущности кроме экземпляра у указанного клиента
 * [Client](https://github.com/defraswiew/GalaxyCore/wiki/Client) client - базовый абстрактный класс клиента
 * byte code - пользовательский код сообщения
 * [BaseMessage](https://github.com/defraswiew/GalaxyCore/wiki/BaseMessage) message - пользовательское сообщение (наследник BaseMessage) 
-* GalaxyDeliveryType deliveryType - способ доставки сообщений
+* [GalaxyDeliveryType](https://github.com/defraswiew/GalaxyCore/wiki/GalaxyDeliveryType) deliveryType - способ доставки сообщений
 
 
 `void Destory()` - удаляет объекта
