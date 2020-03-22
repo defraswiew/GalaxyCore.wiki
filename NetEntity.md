@@ -49,14 +49,14 @@
 
 
 `void SendMessageToAllExcept(Client client, byte code, byte[] data, GalaxyDeliveryType deliveryType)` - отправить сообщение всем экземплярам сущности кроме экземпляра у указанного клиента
-* Client client - базовый абстрактный класс клиента
+* [Client](https://github.com/defraswiew/GalaxyCore/wiki/Client) client - базовый абстрактный класс клиента
 * byte code - пользовательский код сообщения
 * byte[] data - пользовательское сообщение в виде массива байт
 * GalaxyDeliveryType deliveryType - способ доставки сообщений
 
 
 `void SendMessageToAllExcept(CClient client, byte code, BaseMessage message, GalaxyDeliveryType deliveryType)` - отправить сообщение всем экземплярам сущности кроме экземпляра у указанного клиента
-* Client client - базовый абстрактный класс клиента
+* [Client](https://github.com/defraswiew/GalaxyCore/wiki/Client) client - базовый абстрактный класс клиента
 * byte code - пользовательский код сообщения
 * [BaseMessage](https://github.com/defraswiew/GalaxyCore/wiki/BaseMessage) message - пользовательское сообщение (наследник BaseMessage) 
 * GalaxyDeliveryType deliveryType - способ доставки сообщений
@@ -74,9 +74,9 @@
 
 
 `void InMessage(byte code, byte[] data, Client client)` - новое входящее сообщение
-* code - пользовательский код сообщения
-* data - массив байт отправленный пользователем
-* client- кто отправил сообщение
+* byte code - пользовательский код сообщения
+*  byte[] data - массив байт отправленный пользователем
+* [Client](https://github.com/defraswiew/GalaxyCore/wiki/Client) client- кто отправил сообщение
 
 
 `void OnDestroy()` - Вызывается при удалении объекта
