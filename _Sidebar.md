@@ -12,3 +12,6 @@
 [Client](https://github.com/defraswiew/GalaxyCore/wiki/Client)
 
 ### Enums
+
+[GalaxyDeliveryType](https://github.com/defraswiew/GalaxyCore/wiki/GalaxyDeliveryType)
+ 
