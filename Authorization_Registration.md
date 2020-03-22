@@ -1,10 +1,14 @@
-Клиентская сторона содержит следующие публичные методы
+краткий гайд по осуществлению авторизации и регистрации
 
-# Секция Connection
-## Connect
-**Подключение к серверу**
+ 
+## Авторизация
+**с стороны клиента**
 
-`GalaxyApi.connection.Connect(BaseMessage OR byte[]);`
+`GalaxyApi.connection.Connect(BaseMessage message);`  
+* [BaseMessage](https://github.com/defraswiew/GalaxyCore/wiki/BaseMessage) message -Данные авторизации в виде  пользовательского класса с данными наследующего BaseMessage
+
+`GalaxyApi.connection.Connect(byte[] data);`
+* byte[] data -Данные авторизации в виде  массива байт
 
 в качестве аргумента следует отправлять данные авторизации, в виде массива байт или же класс наследник BaseMessage.
 
@@ -12,7 +16,7 @@
 
 в качестве входного аргумента события следует ожидать `byte[] message`.
 Это данные отправленные методом `approvalConnection.Approve` с серверной стороны.
-
+в случае если данные были отправлены в виде BaseMessage необходимо их десериализовать
 
 Сообщение с запросом авторизации будет передано в серверное событие `GalaxyEvents.OnGalaxyConnect (ApprovalConnection approvalConnection, byte[] data)`
 
