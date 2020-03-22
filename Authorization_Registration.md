@@ -29,24 +29,7 @@
 
 пример кода 
 
-
-> private void OnGalaxyConnect(ApprovalConnection approvalConnection, byte[] data)
->         {
->             MessageAuth message = MessageAuth.Deserialize<MessageAuth>(data);
->             if (проверяем логин и пароль взятый из message)
->             {
->                 MessageApproval response = new MessageApproval(); 
->                 response.name = (назначаем имя взятое из бд);
->                 int clientID = (назначаем ид из бд);
->                 ExampleClient client = new ExampleClient(); // Создаем собственную реализацию клиента (наследник Client)
->                 client.name =  response.name; 
->                 approvalConnection.Approve(response, clientID, client);                 
->             }
->             else
->             {    
->                 approvalConnection.Deny(1, "Нам не нравится ваш логин");
->             }
->         }
+![](https://i.ibb.co/P5605Dd/autorize.png)
 
 
 
