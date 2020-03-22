@@ -9,3 +9,4 @@
  
 [GalaxyEvents](https://github.com/defraswiew/GalaxyCore/wiki/GalaxyEvents)
  
+[Client](https://github.com/defraswiew/GalaxyCore/wiki/Client)
