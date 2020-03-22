@@ -36,16 +36,16 @@
 
 
 `void AddClient(Client client)` - перенести клиента в текущий инстанс (на клиенте сработает событие входя в инстанс) 
-* Client client - базовый абстрактный класс клиента
+* [Client](https://github.com/defraswiew/GalaxyCore/wiki/Client) client - базовый абстрактный класс клиента
 * Object obj - (опционально) дополнительный объект ассоциируемый с экземпляром соединения клиента
 
 
 `void RemoveClient(lient client)` - удаление клиента
-* Client client - базовый абстрактный класс клиента
+* [Client](https://github.com/defraswiew/GalaxyCore/wiki/Client) client - базовый абстрактный класс клиента
 
 
 `void RemoveClientEntities(lient client)` - удаление всех сетевых сущностей указанного клиента
-* Client client - базовый абстрактный класс клиента
+* [Client](https://github.com/defraswiew/GalaxyCore/wiki/Client) client - базовый абстрактный класс клиента
 
 
 `SendMessageToAll(byte code, BaseMessage message, GalaxyDeliveryType deliveryType)` - отправить сообщение всем клиента в инстансе
@@ -61,21 +61,21 @@
 
 
 `void SendMessageToAllExcept(Client client, byte code, byte[] data, GalaxyDeliveryType deliveryType)` - отправка сообщения всем клиентам кроме указанного
-* Client client - базовый абстрактный класс клиента
+* [Client](https://github.com/defraswiew/GalaxyCore/wiki/Client) client - базовый абстрактный класс клиента
 * byte code - пользовательский код сообщения
 * byte[] data - пользовательское сообщение в виде массива байт
 * GalaxyDeliveryType deliveryType - способ доставки сообщений
 
 
 `void SendMessageToAllExcept(CClient client, byte code, BaseMessage message, GalaxyDeliveryType deliveryType)` - отправка сообщения всем клиентам кроме указанного
-* Client client - базовый абстрактный класс клиента
+* [C lient](https://github.com/defraswiew/GalaxyCore/wiki/Client)client - базовый абстрактный класс клиента
 * byte code - пользовательский код сообщения
 * [BaseMessage](https://github.com/defraswiew/GalaxyCore/wiki/BaseMessage) message - пользовательское сообщение (наследник BaseMessage) 
 * GalaxyDeliveryType deliveryType - способ доставки сообщений
 
 
 `void SyncWorld(Client client)` - принудительная синхронизация состояния всех сетевых сущностей у конкретного клиента
-* Client client - базовый абстрактный класс клиента - экземпляр соединения клиента
+* [Client](https://github.com/defraswiew/GalaxyCore/wiki/Client) client - базовый абстрактный класс клиента - экземпляр соединения клиента
 ***
 
 ### Абстрактные методы
@@ -92,11 +92,11 @@
 
 
 `void IncomingClient(Client client)` - вызывается при входе клиента в инстанс
-* client - базовый абстрактный класс клиента
+* [Client](https://github.com/defraswiew/GalaxyCore/wiki/Client) client - базовый абстрактный класс клиента
 
 
 `void OutcomingClient(Client client)` - вызывается при выходе клиента из инстанса
-* client - базовый абстрактный класс клиента
+* [Client](https://github.com/defraswiew/GalaxyCore/wiki/Client) client - базовый абстрактный класс клиента
 
 
 `void Close()` - Вызывается при закрытие инстанса
