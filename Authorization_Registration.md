@@ -34,11 +34,14 @@
 
 
 ## Registration
-**Запрос на регистрацию**
+**с стороны клиента**
 
- `GalaxyApi.connection.Registration(BaseMessage OR byte[]);`
+`GalaxyApi.connection.Registration(BaseMessage message);`  
+* [BaseMessage](https://github.com/defraswiew/GalaxyCore/wiki/BaseMessage) message -Данные регистрации в виде  пользовательского класса с данными наследующего BaseMessage
 
-в качестве аргумента следует отправлять данные авторизации, в виде массива байт или же класс наследника BaseMessage.
+`GalaxyApi.connection.Registration(byte[] data);`
+* byte[] data -Данные регистрации в виде  массива байт
+в качестве аргумента следует отправлять данные регистрации, в виде массива байт или же класс наследника BaseMessage.
 
 
 ## Ответ на регистрацию / авторизацию ##
