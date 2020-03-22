@@ -29,8 +29,7 @@
 
 пример кода 
 
-` private void OnGalaxyConnect(ApprovalConnection approvalConnection, byte[] data)
-
+`private void OnGalaxyConnect(ApprovalConnection approvalConnection, byte[] data)
         {
 
             MessageAuth message = MessageAuth.Deserialize<MessageAuth>(data);
