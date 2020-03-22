@@ -11,6 +11,10 @@
  
 [Client](https://github.com/defraswiew/GalaxyCore/wiki/Client)
 
+[NetEntityManager](https://github.com/defraswiew/GalaxyCore/wiki/NetEntityManager)
+
+  
+
 ### Enums
 
 [GalaxyDeliveryType](https://github.com/defraswiew/GalaxyCore/wiki/GalaxyDeliveryType)
