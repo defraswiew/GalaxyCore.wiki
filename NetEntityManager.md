@@ -5,9 +5,9 @@
 ***
 
 ### Свойства
-`List<`[NetEntity](https://github.com/defraswiew/GalaxyCore/wiki/NetEntity)`> list` - список всех NetEntity в текущем инстансе  (read only)
+`List<NetEntity> list` - список всех [NetEntity](https://github.com/defraswiew/GalaxyCore/wiki/NetEntity) в текущем инстансе  (read only)
 
-`int Count` - количество  etEntity в текущем инстансе(read only)
+`int Count` - количество  [NetEntity](https://github.com/defraswiew/GalaxyCore/wiki/NetEntity) в текущем инстансе(read only)
  
 ***
 
