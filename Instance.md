@@ -24,6 +24,10 @@
 
 `NetEntityManager entities` - менеджер работы с сетевыми сущностями
 
+`string password` - пароль на вход (если ="" вход свободный)
+
+`bool visible` - является ли инстанс видимым
+
 `bool autoUpdateClientsInfo` - разрешить ли клиентам автоматическую поддержку актуальности данных о клиентах вокруг
  
 [PhysWorld](https://github.com/defraswiew/GalaxyCore/wiki/PhysWorld) ` physics ` - физическое представление мира внутри инстанса
@@ -43,6 +47,8 @@
 `void RemoveClient(lient client)` - удаление клиента
 * [Client](https://github.com/defraswiew/GalaxyCore/wiki/Client) client - базовый абстрактный класс клиента
 
+`Client GetClientById(int id)` - Получение клиента по ид в рамках текущего инстанса
+* int  - ид клинта
 
 `void RemoveClientEntities(lient client)` - удаление всех сетевых сущностей указанного клиента
 * [Client](https://github.com/defraswiew/GalaxyCore/wiki/Client) client - базовый абстрактный класс клиента
@@ -67,8 +73,8 @@
 * [GalaxyDeliveryType](https://github.com/defraswiew/GalaxyCore/wiki/GalaxyDeliveryType) deliveryType - способ доставки сообщений
 
 
-`void SendMessageToAllExcept(CClient client, byte code, BaseMessage message, GalaxyDeliveryType deliveryType)` - отправка сообщения всем клиентам кроме указанного
-* [C lient](https://github.com/defraswiew/GalaxyCore/wiki/Client)client - базовый абстрактный класс клиента
+`void SendMessageToAllExcept(Client client, byte code, BaseMessage message, GalaxyDeliveryType deliveryType)` - отправка сообщения всем клиентам кроме указанного
+* [Client](https://github.com/defraswiew/GalaxyCore/wiki/Client)client - базовый абстрактный класс клиента
 * byte code - пользовательский код сообщения
 * [BaseMessage](https://github.com/defraswiew/GalaxyCore/wiki/BaseMessage) message - пользовательское сообщение (наследник BaseMessage) 
 * [GalaxyDeliveryType](https://github.com/defraswiew/GalaxyCore/wiki/GalaxyDeliveryType) deliveryType - способ доставки сообщений
@@ -109,4 +115,4 @@
 
 
 ***
-Страница редактировалась при актуальной версии ядра 0.5
+Страница редактировалась при актуальной версии ядра 0.6.5
