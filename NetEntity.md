@@ -19,7 +19,7 @@
 
 `Transform transform` - данные положении и ориентации в пространстве
 
-`[NetEntityLossOwnerLogic](https://github.com/defraswiew/GalaxyCore/wiki/NetEntityLossOwnerLogic)  lossOwner`  - выбор логики сущности при потере владельца
+[NetEntityLossOwnerLogic](https://github.com/defraswiew/GalaxyCore/wiki/NetEntityLossOwnerLogic)`  lossOwner`  - выбор логики сущности при потере владельца
  
 ***
 
