@@ -4,7 +4,7 @@
 ***
 
 ### Свойства
-`int localId` - уникальный идентификатор, назначается сервером автоматически  (read only)
+`int netID` - уникальный идентификатор сущности, назначается сервером автоматически  (read only)
 
 `int ownerClientId` - Ид хозяина сущности (если 0 то хозяин сервер)
 
@@ -20,6 +20,8 @@
 `Transform transform` - данные положении и ориентации в пространстве
 
 [NetEntityLossOwnerLogic](https://github.com/defraswiew/GalaxyCore/wiki/NetEntityLossOwnerLogic)`  lossOwner`  - выбор логики сущности при потере владельца
+
+`byte[] initData` - расширенный набор данных в виде массива байт, передаваемый клиентам вместе с данными о создании сущности. 
  
 ***
 
@@ -38,37 +40,41 @@
 `void Init()` - инициализация объекта, и начало его синхронизации
 
 
-`SendMessageToAll(byte code, BaseMessage message, GalaxyDeliveryType deliveryType)` - отправить сообщение всем экземплярам сущности
+`SendMessage(byte code, BaseMessage message, GalaxyDeliveryType deliveryType)` - отправить сообщение всем экземплярам сущности
 * byte code - пользовательский код сообщения
 * [BaseMessage](https://github.com/defraswiew/GalaxyCore/wiki/BaseMessage) message - пользовательское сообщение (наследник BaseMessage) 
 * [GalaxyDeliveryType](https://github.com/defraswiew/GalaxyCore/wiki/GalaxyDeliveryType) deliveryType - способ доставки сообщений
 
 
-`SendMessageToAll(byte code, byte[] message, GalaxyDeliveryType deliveryType)` - отправить сообщение всем экземплярам сущности
+`SendMessage(byte code, byte[] message, GalaxyDeliveryType deliveryType)` - отправить сообщение всем экземплярам сущности
 * byte code - пользовательский код сообщения
 * byte[] message - пользовательское сообщение в виде массива байт
 * [GalaxyDeliveryType](https://github.com/defraswiew/GalaxyCore/wiki/GalaxyDeliveryType) deliveryType - способ доставки сообщений
 
 
-`void SendMessageToAllExcept(Client client, byte code, byte[] data, GalaxyDeliveryType deliveryType)` - отправить сообщение всем экземплярам сущности кроме экземпляра у указанного клиента
+`void SendMessageExcept(Client client, byte code, byte[] data, GalaxyDeliveryType deliveryType)` - отправить сообщение всем экземплярам сущности кроме экземпляра у указанного клиента
 * [Client](https://github.com/defraswiew/GalaxyCore/wiki/Client) client - базовый абстрактный класс клиента
 * byte code - пользовательский код сообщения
 * byte[] data - пользовательское сообщение в виде массива байт
 * [GalaxyDeliveryType](https://github.com/defraswiew/GalaxyCore/wiki/GalaxyDeliveryType) deliveryType - способ доставки сообщений
 
 
-`void SendMessageToAllExcept(CClient client, byte code, BaseMessage message, GalaxyDeliveryType deliveryType)` - отправить сообщение всем экземплярам сущности кроме экземпляра у указанного клиента
+`void SendMessageExcept(CClient client, byte code, BaseMessage message, GalaxyDeliveryType deliveryType)` - отправить сообщение всем экземплярам сущности кроме экземпляра у указанного клиента
 * [Client](https://github.com/defraswiew/GalaxyCore/wiki/Client) client - базовый абстрактный класс клиента
 * byte code - пользовательский код сообщения
 * [BaseMessage](https://github.com/defraswiew/GalaxyCore/wiki/BaseMessage) message - пользовательское сообщение (наследник BaseMessage) 
 * [GalaxyDeliveryType](https://github.com/defraswiew/GalaxyCore/wiki/GalaxyDeliveryType) deliveryType - способ доставки сообщений
 
 
-`void Destory()` - удаляет объекта
+`void Destory()` - удаляет сущность
+
+`void ChangeOwner(Client client = null)` - Смена владельца сущности на указанного клиента (если null то владельцем становится сервер)
+
+`void ChangeOwnerRandom()` - Смена владельца на случайного с учетом балансировки нагрузки. 
 
 ***
 
-### Абстрактные классы
+### Абстрактные методы
 `void Start()` - Вызывается при успешной инициализации
 
 
