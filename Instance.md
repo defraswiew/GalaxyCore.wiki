@@ -22,7 +22,7 @@
 
 `float Time.time` - время существования инстанса (в секундах)
 
-`NetEntityManager entities` - менеджер работы с сетевыми сущностями
+[NetEntityManager](https://github.com/defraswiew/GalaxyCore/wiki/NetEntityManager) `entities` - менеджер работы с сетевыми сущностями
 
 `string password` - пароль на вход (если ="" вход свободный)
 
