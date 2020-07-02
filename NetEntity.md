@@ -19,7 +19,7 @@
 
 `Transform transform` - данные положении и ориентации в пространстве
 
-`NetEntityLossOwnerLogic lossOwner`  - выбор логики сущности при потере владельца
+`[NetEntityLossOwnerLogic](https://github.com/defraswiew/GalaxyCore/wiki/NetEntityLossOwnerLogic)  lossOwner`  - выбор логики сущности при потере владельца
  
 ***
 
@@ -85,4 +85,4 @@
 
 ***
 
-Страница редактировалась при актуальной версии ядра 0.5
+Страница редактировалась при актуальной версии ядра 0.6.5
