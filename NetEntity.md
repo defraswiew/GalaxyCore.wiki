@@ -18,6 +18,8 @@
 
 
 `Transform transform` - данные положении и ориентации в пространстве
+
+`NetEntityLossOwnerLogic lossOwner`  - выбор логики сущности при потере владельца
  
 ***
 
