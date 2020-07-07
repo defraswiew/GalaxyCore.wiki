@@ -1,3 +1,21 @@
+Welcome to the GalaxyNetwork documentation page.
+
+To navigate, use the custom menu in the right column.
+
+The core of the network solution is written completely independent of any game engine, as well as in accordance with net standart 2.0, which allows it to work in native c # applications and in any game engines supporting c #. Also, together with the kernel, a high-level binding demonstrating use in a specific game engine is supplied. At the moment, such a binding exists only for Unity.
+ 
+
+Officially supported game engines
+
+Unity - is the main and priority platform
+Unigine - all the functionality of the network solution works correctly, but you should pay attention to the difference in the orientation of the world in global coordinates.
+Stride (Xenko) - all the functionality of the network solution works correctly.
+Incomplete testing for CryEngine and
+
+
+
+
+
 Добро пожаловать на страницу документации GalaxyNetwork.
 
 Для навигации используйте кастомное меню в правой колонке.
@@ -9,5 +27,5 @@
 
 Unity - является основной и приоритетной платформой
 Unigine - корректно работает весь функционал сетевого решения, однако стоит обратить внимание на разность ориентации мира в глобальных координатах.
- 
-Также проводилось не полное тестирование на таких движках как CryEngine и Xenko 
+Stride (Xenko) -  корректно работает весь функционал сетевого решения.
+Также проводилось не полное тестирование на CryEngine и  
