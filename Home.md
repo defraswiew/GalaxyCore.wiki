@@ -1,4 +1,4 @@
-Welcome to the GalaxyNetwork documentation page.
+## Welcome to the GalaxyNetwork documentation page.
 
 To navigate, use the custom menu in the right column.
 
@@ -7,16 +7,16 @@ The core of the network solution is written completely independent of any game e
 
 Officially supported game engines
 
-Unity - is the main and priority platform
-Unigine - all the functionality of the network solution works correctly, but you should pay attention to the difference in the orientation of the world in global coordinates.
-Stride (Xenko) - all the functionality of the network solution works correctly.
+**Unity **- is the main and priority platform
+**Unigine **- all the functionality of the network solution works correctly, but you should pay attention to the difference in the orientation of the world in global coordinates.
+**Stride **(Xenko) - all the functionality of the network solution works correctly.
 Incomplete testing for CryEngine and
 
 
 
 
 
-Добро пожаловать на страницу документации GalaxyNetwork.
+## Добро пожаловать на страницу документации GalaxyNetwork.
 
 Для навигации используйте кастомное меню в правой колонке.
 
@@ -25,7 +25,7 @@ Incomplete testing for CryEngine and
 
 Официально поддерживаемые игровые движки
 
-Unity - является основной и приоритетной платформой
-Unigine - корректно работает весь функционал сетевого решения, однако стоит обратить внимание на разность ориентации мира в глобальных координатах.
-Stride (Xenko) -  корректно работает весь функционал сетевого решения.
+**Unity **- является основной и приоритетной платформой
+**Unigine **- корректно работает весь функционал сетевого решения, однако стоит обратить внимание на разность ориентации мира в глобальных координатах.
+**Stride **(Xenko) -  корректно работает весь функционал сетевого решения.
 Также проводилось не полное тестирование на CryEngine и  
