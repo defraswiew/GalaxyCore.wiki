@@ -1,5 +1,9 @@
 ## Welcome to the GalaxyNetwork documentation page.
 
+Installation Instructions 
+[https://youtu.be/sDxyENBw77E](https://youtu.be/sDxyENBw77E)
+
+
 To navigate, use the custom menu in the right column.
 
 The core of the network solution is written completely independent of any game engine, as well as in accordance with net standart 2.0, which allows it to work in native c # applications and in any game engines supporting c #. Also, together with the kernel, a high-level binding demonstrating use in a specific game engine is supplied. At the moment, such a binding exists only for Unity.
@@ -17,6 +21,8 @@ Incomplete testing for CryEngine
 
 
 ## Добро пожаловать на страницу документации GalaxyNetwork.
+
+Инструкция по установке [https://youtu.be/eo6nW2DM0TE](https://youtu.be/eo6nW2DM0TE)
 
 Для навигации используйте кастомное меню в правой колонке.
 
