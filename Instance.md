@@ -24,7 +24,7 @@
 
 `float Time.Time` - время существования инстанса (в секундах)
 
-[NetEntityManager](https://github.com/defraswiew/GalaxyCore/wiki/NetEntityManager) `entities` - менеджер работы с сетевыми сущностями
+[NetEntityManager](https://github.com/defraswiew/GalaxyCore/wiki/NetEntityManager) `Entities` - менеджер работы с сетевыми сущностями
 
 `string Password` - пароль на вход (если ="" вход свободный)
 
@@ -35,8 +35,7 @@
 [PhysWorld](https://github.com/defraswiew/GalaxyCore/wiki/PhysWorld) ` Physics ` - физическое представление мира внутри инстанса
 
 `ConcurrentDictionary<BaseClient, object> Clientse` - Клиенты внутри инстанса
-
-`NetEntityManager Entities` - Менеджер сетевых сущностей
+ 
  
 ***
 
