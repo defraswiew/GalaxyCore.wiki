@@ -1,10 +1,10 @@
 ### InstanceOpenWorldOctree
-- абстрактный класс наследующий весь функционал Instance. Данный инстанс предназначен для работы с большими локациями при высоком числе игроков. InstanceOpenWorldOctree хорошо подходит для реализации MMORPG, королевских битв и прочих им подобных проектов. 
-Инстанс содержит механизм сетевой видимости отсекающий все данные не попавшие в зону видимости объектов клиента. 
+- An abstract class that inherits all of Instance's functionality. This instance is designed to work with large locations with a high number of players. InstanceOpenWorldOctree is well suited for implementing MMORPGs, battles and other similar projects. Instance contains a mechanism of network visibility which cuts off all the data that is not visible to the client objects. The cutoff zone is built on the principle of total visibility of all network objects owned by the client.
+ 
 ***
 
 ### Свойства
-`int visibleDistance` - устанавливает зону видимости сетевых сущностей
+`int visibleDistance` - Sets the default visibility distance.
 
 ***
-Страница редактировалась при актуальной версии ядра 0.8.1
+The page was edited with the current kernel version 0.9.8
