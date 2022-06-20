@@ -34,6 +34,7 @@
 
 `ConcurrentDictionary<BaseClient, object> Clients` - Client Collection
  
+`ChatChannel ChatChannel` - automatically a slave chat channel for this instancen
  
 ***
 
@@ -52,6 +53,8 @@
 `BaseClient GetClientById(int id)` - Receiving a customer on an id within the current instance
 * int  - client id
 
+`BaseClient GetClientById<T>(int clientId)` - get the client's id, and bring it to the specified type.
+
 `void RemoveClientEntities(BaseClient client)` - deleting all network entities of a specified client
 
 
@@ -67,56 +70,52 @@
 * [GalaxyDeliveryType](https://github.com/defraswiew/GalaxyCore/wiki/GalaxyDeliveryType) deliveryType - way of delivering messages
 
 
-`void SendMessageToAllExcept(BaseClient client, byte code, byte[] data, GalaxyDeliveryType deliveryType)` - send a message to all clients in the instance
-* [BaseClient](https://github.com/defraswiew/GalaxyCore/wiki/Client) BaseClient - базовый абстрактный класс клиента
-* byte code - пользовательский код сообщения
-* byte[] data - пользовательское сообщение в виде массива байт
-* [GalaxyDeliveryType](https://github.com/defraswiew/GalaxyCore/wiki/GalaxyDeliveryType) deliveryType - способ доставки сообщений
+`void SendMessageToAllExcept(BaseClient client, byte code, byte[] data, GalaxyDeliveryType deliveryType)` - Send a message to all customers except for the specified one 
 
+`void SendMessageToAllExcept(BaseClient client, byte code, BaseMessage message, GalaxyDeliveryType deliveryType)` - Send a message to all customers except for the specified one  
 
-`void SendMessageToAllExcept(BaseClient client, byte code, BaseMessage message, GalaxyDeliveryType deliveryType)` - отправка сообщения всем клиентам кроме указанного
-* [BaseClient](https://github.com/defraswiew/GalaxyCore/wiki/Client)BaseClient - базовый абстрактный класс клиента
-* byte code - пользовательский код сообщения
-* [BaseMessage](https://github.com/defraswiew/GalaxyCore/wiki/BaseMessage) message - пользовательское сообщение (наследник BaseMessage) 
-* [GalaxyDeliveryType](https://github.com/defraswiew/GalaxyCore/wiki/GalaxyDeliveryType) deliveryType - способ доставки сообщений
+`void SyncWorld(BaseClient client)` - Forced synchronization of the state of all network entities in a particular client
+ 
 
+`void ChangeOwner()` - Change of ownership to random
 
-`void SyncWorld(BaseClient client)` - принудительная синхронизация состояния всех сетевых сущностей у конкретного клиента
-* [BaseClient](https://github.com/defraswiew/GalaxyCore/wiki/Client) BaseClient - базовый абстрактный класс клиента - экземпляр соединения клиента
+`void ChangeOwner(BaseClient client)` - change the owner to the specified client. If put null then the owner will be assigned to the server
 
-`void ChangeOwner()` - смена владельца на случайного
+`void Close()` - Called when an instance is closed
 
-`void ChangeOwner(BaseClient client)` - смена владельца на указанного клиента. Если положить null то владельцем будет назначен сервер
+`void Invoke(string methodName, float time, params object[] list)` - Method call by name after a specified time interval with specified parameters. The called method must be public.
 
+`void void InvokeRepeating(string methodName, float time, float repeat, params object[] list)` - Call a method by name at a specified time interval with specified intervals and specified parameters. The called method must be publicly available. The called method must be public.
+
+`void CancelInvoke(string methodName)` - Cancel Invoke by method name
 
 ***
 
-### Абстрактные методы
-`void Start()` - Вызывается при успешной инициализации
+### Abstract methods
+ 
 
 
-`void Update()` - Вызывается каждый сетевой кадр (аналог Update unity)
+`void Update()` -  Each network frame is called (analogous to Update unity)
 
 
-`void InMessage(byte code, byte[] data, BaseClient client)` - новое входящее сообщение
-* code - пользовательский код сообщения
-* data - массив байт отправленный пользователем
-* client- кто отправил сообщение 
+`void InMessage(byte code, byte[] data, BaseClient client)` - new incoming message
+* code - custom message code
+* data - array of bytes sent by the user
+* client- sender 
 
 
-`void Close()` - Вызывается при закрытие инстанса
+`void Close()` - Called when an instance is closed
 
 ***
-### Виртуальные методы
+### Virtual methods
 
-`void IncomingClient(BaseClient client)` - вызывается при входе клиента в инстанс
-* [BaseClient](https://github.com/defraswiew/GalaxyCore/wiki/Client) BaseClient - базовый абстрактный класс клиента
+`void IncomingClient(BaseClient client)` -  is called when the client enters an instance 
 
-`byte[] InstanceInfo` - вызывается при запросе клиентом информации о инстансе
-* return byte[] - массив байт с дополнительной информацией прикладываемой к ответу для клиента
+`byte[] InstanceInfo` - is called when the client requests information about an instance
+* return byte[] - An array of bytes with additional information attached to the response for the client
 
 
-`void OutcomingClient(BaseClient client)` - вызывается при выходе клиента из инстанса
-* [BaseClient](https://github.com/defraswiew/GalaxyCore/wiki/Client) BaseClient - базовый абстрактный класс клиента
+`void OutcomingClient(BaseClient client)` - is called when the client exits the instance
+ 
 ***
-Страница редактировалась при актуальной версии ядра 0.9.1
+The page was edited with the current kernel version 0.9.8
