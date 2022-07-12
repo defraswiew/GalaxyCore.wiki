@@ -1,91 +1,91 @@
 ### NetEntity
-- абстрактный класс реализующий базовую функциональность сетевых сущностей таких как, сетевые объекты, игроки, мобы, боты, npc и прочие. Считается частью Hi level API и не является обязательным к реализации.
+- An abstract class that implements basic functionality of network entities such as network objects, players, mobs, bots, npc and others. It is considered part of the Hi level API and is not required to be implemented.
 
 ***
 
-### Свойства
-`int netID` - уникальный идентификатор сущности, назначается сервером автоматически  (read only)
+### Properties
+`int NetId` - unique entity identifier, assigned automatically by the server (read only)
 
-`int ownerClientId` - Ид хозяина сущности (если 0 то хозяин сервер)
+`int OwnerClientId` -  Identifier of the entity owner (if 0, then the server host)
 
-`Client ownerClient` - Ссылка на класс хозяина (может быть null)
+`Client OwnerBaseClient` - Reference to the owner (may be null)
 
-`string prefabName` - имя префаба в unity по которому будет происходить создание объекта
+`string PrefabName` - Text Identifier. Usually used to map a network entity to the game object representing it.
 
  
-[Instance](https://github.com/defraswiew/GalaxyCore/wiki/Instance) ` instance` - ссылка на инстанс в котором находится данная сущность
- 
+[Instance](https://github.com/defraswiew/GalaxyCore/wiki/Instance) ` Instance` - link to the instance where the entity is located
 
-[PhysEntity](https://github.com/defraswiew/GalaxyCore/wiki/PhysEntity)  `physics` - физическое представление (аналог rigidbody)
+[Transform](https://github.com/defraswiew/GalaxyCore/wiki/Transform) `transform` - data on position and orientation in space
 
+[NetEntityLossOwnerLogic](https://github.com/defraswiew/GalaxyCore/wiki/NetEntityLossOwnerLogic)`  LossOwner`  - Choice of entity logic at the loss of the owner
 
-[Transform](https://github.com/defraswiew/GalaxyCore/wiki/Transform) `transform` - данные положении и ориентации в пространстве
+`byte[] initData` -  extended data set in the form of an array of bytes, which is passed to clients along with the entity creation data.  The data will appear in the object that came in the event `connection.Events.OnGalaxyNetEntityInstantiate` in the `InitData` field
 
-[NetEntityLossOwnerLogic](https://github.com/defraswiew/GalaxyCore/wiki/NetEntityLossOwnerLogic)`  lossOwner`  - выбор логики сущности при потере владельца
+`GalaxyVars  GalaxyVars` - manager for network variables.
 
-`byte[] initData` - расширенный набор данных в виде массива байт, передаваемый клиентам вместе с данными о создании сущности. 
+`bool IgnoreNetVisible` - Whether to ignore the network visibility mechanism (used only in InstanceOpenWorldOctree)
 
-`GalaxyVars  galaxyVars` - менеджер работы с сетевыми переменными.
+`bool searchRangeVisible` - Search range of visible objects (used only in InstanceOpenWorldOctree)
 
-`bool ignoreNetVisible` - Игнорировать ли механизм сетевой видимости (используется только в InstanceOpenWorldOctree)
+`float OctreeThreshold` - Range threshold causing coordinates update in the search tree  (used only in InstanceOpenWorldOctree)
 
-`bool searchRangeVisible` - Дальность поиска видимых объектов (используется только в InstanceOpenWorldOctree)
-
-`bool isStatic` - позволяет ввести объект в статичное состояние сократив расходы сервера на его содержание
+`bool IsStatic` - allows you to enter the object in a static state, reducing the cost of the server to maintain it. The object will not transmit a transformation change, its Update will stop, and netVars synchronization will stop. This data will be frozen at the moment of entering a static state, and will be transmitted to other players in order to display the frozen state of the object. Sending and receiving messages will continue to work in static mode.
  
 ***
 
-### Конструкторы
+### Constructors
 
 `NetEntity(Instance instance, GalaxyVector3 position = null, GalaxyQuaternion rotation = null, NetEntityAutoSync syncType = NetEntityAutoSync.position_and_rotation)
 `  
-* Instance instance - ссылка на инстанс в котором будет создан данный объект
-* GalaxyVector3 position - положение в пространстве
-* GalaxyQuaternion rotation - ориентация в пространстве
-* NetEntityAutoSync syncType - тип автоматической синхронизации
+* Instance instance - a link to the instance where this object will be created. It cannot be empty, because a network entity cannot exist outside of an instance.
+* GalaxyVector3 position - spatial position
+* GalaxyQuaternion rotation - spatial orientation
+* NetEntityAutoSync syncType - type of automatic synchronization
 ***
 
 
-### Методы
-`void Init()` - инициализация объекта, и начало его синхронизации
+### Methods
+`void Init()` - object initialization, and the beginning of its synchronization
 
 
-`SendMessage(byte code, BaseMessage message, GalaxyDeliveryType deliveryType)` - отправить сообщение всем экземплярам сущности
-* byte code - пользовательский код сообщения
-* [BaseMessage](https://github.com/defraswiew/GalaxyCore/wiki/BaseMessage) message - пользовательское сообщение (наследник BaseMessage) 
-* [GalaxyDeliveryType](https://github.com/defraswiew/GalaxyCore/wiki/GalaxyDeliveryType) deliveryType - способ доставки сообщений
+`SendMessage(byte code, BaseMessage message, GalaxyDeliveryType deliveryType)` - send a message to all instances of the entity
+* byte code - user message code
+* [BaseMessage](https://github.com/defraswiew/GalaxyCore/wiki/BaseMessage) message - user message (heir of BaseMessage) 
+* [GalaxyDeliveryType](https://github.com/defraswiew/GalaxyCore/wiki/GalaxyDeliveryType) deliveryType - way of delivering messages
 
 
-`SendMessage(byte code, byte[] message, GalaxyDeliveryType deliveryType)` - отправить сообщение всем экземплярам сущности
-* byte code - пользовательский код сообщения
-* byte[] message - пользовательское сообщение в виде массива байт
-* [GalaxyDeliveryType](https://github.com/defraswiew/GalaxyCore/wiki/GalaxyDeliveryType) deliveryType - способ доставки сообщений
+`SendMessage(byte code, byte[] message, GalaxyDeliveryType deliveryType)` - send a message to all instances of the entity
+* byte code - user message code
+* byte[] message - user message as an array of bytes
+* [GalaxyDeliveryType](https://github.com/defraswiew/GalaxyCore/wiki/GalaxyDeliveryType) deliveryType - way of delivering messages
 
 
-`void SendMessageExcept(Client client, byte code, byte[] data, GalaxyDeliveryType deliveryType)` - отправить сообщение всем экземплярам сущности кроме экземпляра у указанного клиента
-* [Client](https://github.com/defraswiew/GalaxyCore/wiki/Client) client - базовый абстрактный класс клиента
-* byte code - пользовательский код сообщения
-* byte[] data - пользовательское сообщение в виде массива байт
-* [GalaxyDeliveryType](https://github.com/defraswiew/GalaxyCore/wiki/GalaxyDeliveryType) deliveryType - способ доставки сообщений
+`void SendMessageExcept(Client client, byte code, byte[] data, GalaxyDeliveryType deliveryType)` - Send a message to all instances of the entity other than the one at the specified client
+* [Client](https://github.com/defraswiew/GalaxyCore/wiki/Client) client - link to the excluded client
+* byte code - user message code
+* byte[] data - user message as an array of bytes
+* [GalaxyDeliveryType](https://github.com/defraswiew/GalaxyCore/wiki/GalaxyDeliveryType) deliveryType - way of delivering messages
 
 
-`void SendMessageExcept(CClient client, byte code, BaseMessage message, GalaxyDeliveryType deliveryType)` - отправить сообщение всем экземплярам сущности кроме экземпляра у указанного клиента
-* [Client](https://github.com/defraswiew/GalaxyCore/wiki/Client) client - базовый абстрактный класс клиента
-* byte code - пользовательский код сообщения
-* [BaseMessage](https://github.com/defraswiew/GalaxyCore/wiki/BaseMessage) message - пользовательское сообщение (наследник BaseMessage) 
-* [GalaxyDeliveryType](https://github.com/defraswiew/GalaxyCore/wiki/GalaxyDeliveryType) deliveryType - способ доставки сообщений
+`void SendMessageExcept(CClient client, byte code, BaseMessage message, GalaxyDeliveryType deliveryType)` - Send a message to all instances of the entity other than the one at the specified client
+* [Client](https://github.com/defraswiew/GalaxyCore/wiki/Client) client - link to the excluded client
+* byte code - user message code
+* [BaseMessage](https://github.com/defraswiew/GalaxyCore/wiki/BaseMessage) message - user message (heir of BaseMessage) 
+* [GalaxyDeliveryType](https://github.com/defraswiew/GalaxyCore/wiki/GalaxyDeliveryType) deliveryType - way of delivering messages
 
 
-`void Destory()` - удаляет сущность
+`void Destory()` - removes the entity
 
-`void ChangeOwner(Client client = null)` - Смена владельца сущности на указанного клиента (если null то владельцем становится сервер)
+`void ChangeOwner(Client client = null)` - Change the owner of the entity to the specified client (if null, the server becomes the owner)
 
-`void ChangeOwnerRandom()` - Смена владельца на случайного с учетом балансировки нагрузки. 
+`void ChangeOwnerRandom()` - Change the owner to a random owner with load balancing in mind. 
+
+`byte[] ConvertToBytes()` - Serializes the full state of the entity into an array of bytes. Can be used for long term persistence of an entity, or to create your own mechanism for transferring the state of an entity. 
 
 ***
 
-### Абстрактные методы
-`void Start()` - Вызывается при успешной инициализации
+### Abstract methods
+`void Start()` - Called on successful initialization
 
 
 `void Update()` - Вызывается каждый сетевой кадр (аналог Update unity)
