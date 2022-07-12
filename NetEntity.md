@@ -45,12 +45,16 @@
 
 
 ### Methods
-`void Init()` - object initialization, and the beginning of its synchronization
+`void Init(byte[] data = null)` - object initialization, and the beginning of its synchronization. You can put an array of bytes from ConvertToBytes to restore the previously saved state of the entity.
 
 
-`SendMessage(byte code, BaseMessage message, GalaxyDeliveryType deliveryType)` - send a message to all instances of the entity
+`SendToOwner(byte code, INetworkSerrializeble message, GalaxyDeliveryType deliveryType)` - Sends a message only to the owner of the entity
+
+`SendToOwner(byte code, byte[] data, GalaxyDeliveryType deliveryType)` - Sends a message only to the owner of the entity
+
+`SendMessage(byte code, INetworkSerrializeble message, GalaxyDeliveryType deliveryType)` - send a message to all instances of the entity
 * byte code - user message code
-* [BaseMessage](https://github.com/defraswiew/GalaxyCore/wiki/BaseMessage) message - user message (heir of BaseMessage) 
+* INetworkSerrializeble message - The object that implements the INetworkSerrializeble interface. For example BaseMessage or BitGalaxy
 * [GalaxyDeliveryType](https://github.com/defraswiew/GalaxyCore/wiki/GalaxyDeliveryType) deliveryType - way of delivering messages
 
 
@@ -67,10 +71,10 @@
 * [GalaxyDeliveryType](https://github.com/defraswiew/GalaxyCore/wiki/GalaxyDeliveryType) deliveryType - way of delivering messages
 
 
-`void SendMessageExcept(CClient client, byte code, BaseMessage message, GalaxyDeliveryType deliveryType)` - Send a message to all instances of the entity other than the one at the specified client
+`void SendMessageExcept(CClient client, byte code, INetworkSerrializeble message, GalaxyDeliveryType deliveryType)` - Send a message to all instances of the entity other than the one at the specified client
 * [Client](https://github.com/defraswiew/GalaxyCore/wiki/Client) client - link to the excluded client
 * byte code - user message code
-* [BaseMessage](https://github.com/defraswiew/GalaxyCore/wiki/BaseMessage) message - user message (heir of BaseMessage) 
+* INetworkSerrializeble message - The object that implements the INetworkSerrializeble interface. For example BaseMessage or BitGalaxy
 * [GalaxyDeliveryType](https://github.com/defraswiew/GalaxyCore/wiki/GalaxyDeliveryType) deliveryType - way of delivering messages
 
 
@@ -82,23 +86,25 @@
 
 `byte[] ConvertToBytes()` - Serializes the full state of the entity into an array of bytes. Can be used for long term persistence of an entity, or to create your own mechanism for transferring the state of an entity. 
 
+`void SetIgnoreVisible()` - Allows you to exclude an entity from the network visibility mechanism. Usually used for objects that should always be visible.
+
 ***
 
 ### Abstract methods
 `void Start()` - Called on successful initialization
 
 
-`void Update()` - Вызывается каждый сетевой кадр (аналог Update unity)
+`void Update()` - each network frame is called. Based on the frame rate of the instance
 
 
-`void InMessage(byte code, byte[] data, Client client)` - новое входящее сообщение
-* byte code - пользовательский код сообщения
-*  byte[] data - массив байт отправленный пользователем
-* [Client](https://github.com/defraswiew/GalaxyCore/wiki/Client) client- кто отправил сообщение
+`void InMessage(byte code, byte[] data, Client client)` - a new incoming message. As a rule, messages sent directly by clients via an entity link end up here.
+* byte code - custom message code
+*  byte[] data - array of bytes sent by the user
+* [Client](https://github.com/defraswiew/GalaxyCore/wiki/Client) client- Who sent the message
 
 
-`void OnDestroy()` - Вызывается при удалении объекта
+`void OnDestroy()` - Called when the object is deleted
 
 ***
 
-Страница редактировалась при актуальной версии ядра 0.8.1
+Страница редактировалась при актуальной версии ядра 0.9.8
