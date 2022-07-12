@@ -107,4 +107,4 @@
 
 ***
 
-Страница редактировалась при актуальной версии ядра 0.9.8
+The page was edited with the current version of the kernel 0.9.8
