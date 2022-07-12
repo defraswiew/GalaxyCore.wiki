@@ -18,15 +18,15 @@ namespace GalaxyCoreServer.Api
 
 
 `Instance OnGalaxyInstanceCreate(byte type, byte[] data, Client clientConnection)` - Called when receiving a request from a client to create a new instance. It is mainly used to override the underlying logic to its own implementation
-* Client client - client who requested the creation of
+* BaseClient client - client who requested the creation of
 * byte[] data - set of data attached by the client to the request.
 * byte type - is usually used to specify the type of instance, but can be used for any purpose.
 * return Instance - The class that will be used to represent this instance. If you return null, the regular logic will be used.
 
-`NetEntity OnNetEntityInstantiate(string name, byte[] data, Client clientConnection)` - создается новая сущность, используется главным образом для переопределения стандартного NetEntity  на собственную реализацию
-* Client client - клиент который запросил создание
-* byte[] data - набор данных приложенных клиентом к запросу.
-* string name- имя сущности (имя префаба)
-* return NetEntity - класс наследующий NetEntity.Допускается null 
+`NetEntity OnNetEntityInstantiate(string name, byte[] data, Client clientConnection)` - Called when a request is received from a client to create a network entity. It is used mainly to use a specific implementation of the network entity. If null is sent then normal logic will be used.
+* BaseClient client - client who requested the creation of
+* byte[] data - set of data attached by the client to the request.
+* string name - Entity text identifier. Usually used to match a game object, but can be used for other purposes as well.
+* return NetEntity - class inheriting NetEntity.Allowed null 
 ***
-Страница редактировалась при актуальной версии ядра 0.5
+The page was edited with the current version of the kernel 0.9.8
