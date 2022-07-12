@@ -17,6 +17,13 @@
 * BaseClient client - target client
 * bool send - Whether to send a message to the client and everyone else when a new member enters 
 
+`void RemoveClient(BaseClient client, bool send = true)` - Remove a member from the chat channel
+* BaseClient client - target client
+* bool send - whether to send information about the removal to all participants
+
+`void SendMessage(ChatMessage message, BaseClient baseClient = null)` - Sending a message to a channel
+* BaseClient baseClient - On behalf of whom to send the message. If no sender is specified, the message will be sent on behalf of the server.
+* ChatMessage message - outgoing message
 
 ***
 The page was edited with the current kernel version 0.9.8
