@@ -6,8 +6,6 @@
 [InstanceOpenWorldOctree](https://github.com/defraswiew/GalaxyCore/wiki/InstanceOpenWorldOctree)
  
 [NetEntity](https://github.com/defraswiew/GalaxyCore/wiki/NetEntity)
-
-[PhysEntity](https://github.com/defraswiew/GalaxyCore/wiki/PhysEntity)
  
 [GalaxyEvents](https://github.com/defraswiew/GalaxyCore/wiki/GalaxyEvents)
  
