@@ -1,31 +1,31 @@
 ### NetEntityManager
 
-- менеджер работы с сетевыми сущностями в рамках текущего инстанса
+- manager of network entities within the current instance
 
 ***
 
-### Свойства
-`List<NetEntity> list` - список всех [NetEntity](https://github.com/defraswiew/GalaxyCore/wiki/NetEntity) в текущем инстансе  (read only)
+### Properties
+`List<NetEntity> List` - A list of all network entities in the instance. (note, each call creates a new instance of the list)
 
-`int Count` - количество  [NetEntity](https://github.com/defraswiew/GalaxyCore/wiki/NetEntity) в текущем инстансе(read only)
+`int Count` - the number of network entities in the instance
  
 ***
 
-### Методы
+### Methods
 [NetEntity](https://github.com/defraswiew/GalaxyCore/wiki/NetEntity) `GetById(int id)` - получить сущность по netId
 * int id- netID сетевой сущности
 
-`NetEntity[] GetNearby(GalaxyVector3 pos, float distance)` - Получить сущности по дистанции от указанной точки (эксперементальный функционал построенный на базе октодрева) 
-* GalaxyVector3 pos - точка от которой идет поиск
-* GalaxyVector3 distance - максимальная дистанция поиска
+`NetEntity[] GetNearby(GalaxyVector3 pos, float distance)` - Get the network entities closest to the specified point.
+* GalaxyVector3 pos - the point from which the search goes
+* GalaxyVector3 distance - search distance
 
-`void RemoveNetEntity(int netId)` - удаление сетевой сущности по netId
-* int netId - уникальный идентификатор сущности
+`void RemoveNetEntity(int netId)` - deleting a netId network entity
+* int netId - unique entity identifier
 
-`void RemoveNetEntity(NetEntity entity)` - удаление сетевой сущности по ссылке
-* NetEntity entity - ссылка на сущность которую следует удалить
+`void RemoveNetEntity(NetEntity entity)` - deleting a netId network entity
+* NetEntity entity - target entity instance
 
-`NetEntity GetById(int netId)` - получить ссылку на сетевую сущность по netId
-* int netId - уникальный идентификатор сущности
+`NetEntity GetById(int netId)` - to get the network entity by ID. Can return null
+* int netId - unique entity identifier
 ***
-Страница редактировалась при актуальной версии ядра 0.6.5
+The page was edited with the current version of the kernel 0.9.8
