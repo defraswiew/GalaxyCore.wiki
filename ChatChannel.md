@@ -13,7 +13,9 @@
 
 `void SetEnable(bool enable)` - Allows you to enable or disable chat without deleting it
 
-`void AddClient(BaseClient client, bool send = true)` - Allows you to enable or disable chat without deleting it
+`void AddClient(BaseClient client, bool send = true)` - Adds a client to the channel. 
+* BaseClient client - target client
+* bool send - Whether to send a message to the client and everyone else when a new member enters 
 
 
 ***
