@@ -116,6 +116,8 @@
 
 
 `void OutcomingClient(BaseClient client)` - is called when the client exits the instance
+
+`bool ValidateIncomingClient(BaseClient baseClientConnection, byte[] data)` - manually check the user's access to the instance
  
 ***
-The page was edited with the current kernel version 0.9.8
+The page was edited with the current kernel version 0.9.10
